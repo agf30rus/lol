@@ -104,10 +104,11 @@ def send_post(proxy_list):
     second_row = []
     if len(items) >= 3:
         second_row.append({"text": "Connect #3", "url": items[2][0]})
-    if BOT_URL.startswith(("https://", "http://")):
-        second_row.append({"text": "🤖 Бот", "url": BOT_URL})
     second_row.append({"text": "📤 Share", "url": share_url})
     inline_keyboard.append(second_row)
+
+    if BOT_URL.startswith(("https://", "http://")):
+        inline_keyboard.append([{"text": "🤖 Открыть бота", "url": BOT_URL}])
 
     reply_markup = {"inline_keyboard": inline_keyboard} if inline_keyboard else None
 
@@ -129,23 +130,4 @@ def send_post(proxy_list):
         "chat_id": CHANNEL_ID,
         "text": text,
         "parse_mode": "HTML",
-        "disable_web_page_preview": True,
-    }
-    if reply_markup:
-        payload["reply_markup"] = reply_markup
-
-    try:
-        res = post_telegram(payload)
-        print("Ответ Telegram:", res)
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", errors="ignore")
-        print(f"Ошибка Telegram ({e.code}) с кнопками: {body}")
-        payload.pop("reply_markup", None)
-        res = post_telegram(payload)
-        print("Отправлено без кнопок:", res)
-
-
-if __name__ == "__main__":
-    all_proxies = fetch_proxies()
-    send_post(all_proxies)
-    
+        "
