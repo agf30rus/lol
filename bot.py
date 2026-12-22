@@ -8,7 +8,7 @@ import urllib.request
 
 BOT_TOKEN = os.environ["BOT_TOKEN"].strip()
 CHANNEL_ID = os.environ["CHANNEL_ID"].strip()
-
+BOT_URL = os.environ.get("BOT_URL", "").strip()
 PROXY_SOURCES = [
     "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt",
 ]
@@ -104,6 +104,8 @@ def send_post(proxy_list):
     second_row = []
     if len(items) >= 3:
         second_row.append({"text": "Connect #3", "url": items[2][0]})
+    if BOT_URL.startswith(("https://", "http://")):
+        second_row.append({"text": "🤖 Бот", "url": BOT_URL})
     second_row.append({"text": "📤 Share", "url": share_url})
     inline_keyboard.append(second_row)
 
@@ -146,3 +148,4 @@ def send_post(proxy_list):
 if __name__ == "__main__":
     all_proxies = fetch_proxies()
     send_post(all_proxies)
+    
