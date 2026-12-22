@@ -21,4 +21,5 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          BOT_URL: ${{ secrets.BOT_URL }}
         run: python bot.py
